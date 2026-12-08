@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en" data-wk-theme="neutral" data-wk-mode="dark" data-wk-wireframe="true">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Euro Speed Werks · Wakata visual audit</title>
+    <style>
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body { margin: 0; background: #090909; color: var(--wk-text, #f2f2f2); font: 16px/1.45 var(--wk-font, Arial, sans-serif); }
+      a { color: inherit; text-underline-offset: 3px; }
+      a:hover { text-decoration-thickness: 2px; }
+      a:focus-visible { outline: 2px solid var(--wk-focus, #fff); outline-offset: 3px; }
+      main { width: min(100% - 40px, 1240px); margin: 0 auto; padding: 32px 0 96px; }
+      h1, h2, h3, p { margin-top: 0; }
+      h1 { max-width: 1080px; margin-bottom: 18px; font-size: clamp(2.7rem, 6vw, 5.2rem); line-height: .98; letter-spacing: -.065em; }
+      h2 { margin-bottom: 18px; font-size: clamp(1.6rem, 2.5vw, 2.5rem); line-height: 1.08; letter-spacing: -.04em; }
+      h3 { margin-bottom: 8px; font-size: 1.08rem; }
+      p { margin-bottom: 15px; }
+      .eyebrow, .kicker, .stamp { font-size: .73rem; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
+      .eyebrow { margin-bottom: 22px; }
+      .intro { max-width: 900px; font-size: clamp(1.08rem, 1.8vw, 1.38rem); line-height: 1.35; }
+      .hero-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; margin: 26px 0 0; border: 1px solid #777; background: #777; }
+      .hero-strip img { display: block; width: 100%; aspect-ratio: 560 / 260; object-fit: cover; }
+      .quiet { color: #bcbcbc; }
+      .lead { border-top: 4px solid #f2f2f2; border-bottom: 1px solid #777; padding: 22px 0 28px; margin: 30px 0 24px; }
+      .lead p { max-width: 1040px; font-size: clamp(1.16rem, 2vw, 1.55rem); line-height: 1.25; letter-spacing: -.025em; }
+      .owner-issues { margin: 18px 0 12px; padding-left: 24px; max-width: 1050px; }
+      .owner-issues li { padding-left: 6px; margin: 0 0 12px; font-size: clamp(1rem, 1.55vw, 1.18rem); line-height: 1.38; }
+      .owner-issues strong { color: #fff; }
+      .scope { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border: 1px solid #8c8c8c; margin: 24px 0 52px; }
+      .scope > div { padding: 15px 17px; border-right: 1px solid #8c8c8c; }
+      .scope > div:last-child { border-right: 0; }
+      .scope b { display: block; margin-top: 5px; font-size: 1rem; line-height: 1.25; }
+      section { padding-top: 20px; margin-top: 58px; border-top: 1px solid #a0a0a0; }
+      .section-head { display: flex; align-items: end; justify-content: space-between; gap: 28px; margin-bottom: 18px; }
+      .section-head p { max-width: 550px; margin: 0 0 4px; color: #c9c9c9; font-size: .94rem; }
+      .four { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: #6f6f6f; border: 1px solid #6f6f6f; }
+      figure { margin: 0; min-width: 0; }
+      .four figure { background: #111; }
+      .four img { display: block; width: 100%; aspect-ratio: 560 / 260; object-fit: contain; background: #f2f2f0; }
+      figcaption { padding: 13px 16px 16px; font-size: .88rem; line-height: 1.35; }
+      figcaption strong { display: block; margin-bottom: 3px; font-size: .96rem; }
+      .caption-note { margin-top: 12px; color: #bdbdbd; font-size: .84rem; }
+      .findings { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 24px; }
+      .finding { padding: 18px; border: 1px solid #888; }
+      .finding p:last-child { margin-bottom: 0; }
+      .finding .kicker { display: block; margin-bottom: 12px; color: #bdbdbd; }
+      .finding h3 { font-size: 1.4rem; letter-spacing: -.03em; }
+      .sample-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 15px; align-items: start; }
+      .sample-grid figure { border: 1px solid #777; background: #141414; }
+      .sample-grid img { display: block; width: 100%; height: auto; }
+      .sample-grid figcaption { min-height: 105px; }
+      .counts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+      .count { border: 1px solid #888; padding: 18px; }
+      .count b { display: block; margin-bottom: 7px; font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1; letter-spacing: -.05em; }
+      .count p { margin: 0; }
+      .comparison { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+      .comparison figure { border: 1px solid #777; background: #141414; }
+      .comparison img { display: block; width: 100%; height: auto; }
+      .comparison figcaption { min-height: 114px; }
+      .future-art { position: relative; width: 100%; aspect-ratio: 1; overflow: hidden; container-type: inline-size; }
+      .future-art .scene { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .future-art .site-logo { position: absolute; top: 5%; left: 3%; width: 43%; height: auto; filter: drop-shadow(0 2px 2px rgba(255,255,255,.42)); }
+      .future-art .holiday-line { position: absolute; top: 5%; right: 4%; width: 48%; margin: 0; color: #111; text-align: right; text-transform: uppercase; font-weight: 700; line-height: 1.02; }
+      .future-art .holiday-line span { display: block; }
+      .future-art .holiday-line .opening { font-size: 3.25cqw; letter-spacing: .07em; }
+      .future-art .holiday-line .wish { margin-top: .55em; font-size: 2.9cqw; letter-spacing: .035em; }
+      .future-art .holiday-line .holiday { margin-top: .16em; font-size: 5.15cqw; font-weight: 900; letter-spacing: -.045em; }
+      .verdict { border: 1px solid #bcbcbc; border-left: 5px solid #f2f2f2; padding: 18px 20px; margin-top: 18px; }
+      .verdict p:last-child { margin-bottom: 0; }
+      .table-wrap { overflow-x: auto; border: 1px solid #777; }
+      table { border-collapse: collapse; min-width: 850px; width: 100%; font-size: .88rem; }
+      th, td { padding: 12px 13px; border-right: 1px solid #555; border-bottom: 1px solid #555; text-align: left; vertical-align: top; }
+      th:last-child, td:last-child { border-right: 0; }
+      tr:last-child td { border-bottom: 0; }
+      th { background: #242424; font-size: .73rem; letter-spacing: .09em; text-transform: uppercase; }
+      .foot { margin-top: 60px; padding-top: 18px; border-top: 3px solid #f2f2f2; font-size: .91rem; }
+      .foot p { max-width: 1000px; }
+      .fixes { margin: 0; padding-left: 22px; max-width: 950px; }
+      .fixes li { margin: 0 0 16px; padding-left: 6px; font-size: 1.08rem; }
+      .fixes strong { display: block; }
+      @media (max-width: 900px) {
+        .scope { grid-template-columns: repeat(2, 1fr); }
+        .scope > div:nth-child(2) { border-right: 0; }
+        .scope > div:nth-child(-n+2) { border-bottom: 1px solid #8c8c8c; }
+        .findings { grid-template-columns: 1fr; }
+        .sample-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .hero-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+      @media (max-width: 620px) {
+        main { width: min(100% - 28px, 1240px); padding-top: 22px; }
+        .section-head { display: block; }
+        .four, .comparison, .counts { grid-template-columns: 1fr; }
+        .sample-grid { grid-template-columns: 1fr; }
+        .sample-grid figcaption, .comparison figcaption { min-height: 0; }
+      }
+      @media print {
+        body { background: #fff; color: #111; }
+        .quiet, .caption-note { color: #333; }
+        .finding, .count, .comparison figure, .sample-grid figure, .four figure { background: #fff; color: #111; }
+        section, .foot { break-inside: avoid; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p class="eyebrow">Wakata / public case study / 8 December 2026</p>
+      <h1>Your logo keeps changing.</h1>
+      <p class="intro">Euro Speed Werks · Liberty, Missouri · four selected Facebook posts from March 2025 to November 2026.</p>
+      <div class="hero-strip" aria-label="Four dated Euro Speed Werks name treatments, detailed and source-linked below">
+        <img src="assets/logo-mar04.png" alt="4 March 2025: condensed upright wordmark" />
+        <img src="assets/logo-mar06.png" alt="6 March 2025: slanted illustrative lettering" />
+        <img src="assets/logo-may18.png" alt="18 May 2026: condensed lockup returns" />
+        <img src="assets/logo-nov24.png" alt="24 November 2026: red SPEED and tachometer" />
+      </div>
+      <div class="lead">
+        <span class="kicker">Three things to fix in future posts</span>
+        <p>The red, blue and white colors often carry through. But the shop name has three very different looks, and one image says WORKS instead of WERKS. Customers learn a logo by seeing it again and again. A changed shape or spelling makes the next post harder to spot.</p>
+        <ul class="owner-issues">
+          <li><strong>Keep one familiar name and mark.</strong> The tall treatment appears on <a href="https://www.facebook.com/photo.php?fbid=122105805476784178">March 4</a> and <a href="https://www.facebook.com/photo?fbid=122181347546784178">May 18</a>. The <a href="https://www.facebook.com/photo.php?fbid=122107095944784178">March 6 racing image</a> says WORKS instead of WERKS; the <a href="https://www.facebook.com/photo.php?fbid=122207354408784178">holiday post</a> adds red SPEED and a tachometer. Both the spelling and changing shape weaken recognition.</li>
+          <li><strong>Let the holiday message breathe.</strong> The November image piles cars, badges, jokes and a “Turkey Break” mug around the CLOSED sign. That makes the closure harder to take in at a glance.</li>
+          <li><strong>Keep the key fundraiser detail with the post.</strong> The May image shows an event date and donation code. The service benefit for a top donation appears only in the caption, so a shared image can lose that detail.</li>
+        </ul>
+        <span class="quiet">The loud holiday style or alternate name treatment may be deliberate. This review describes what a customer sees in four examples, not every post or the maker's intent. We have not seen the shop's approved logo files.</span>
+      </div>
+      <div class="scope" aria-label="Audit scope">
+        <div><span class="stamp">Selected sample</span><b>4 posts · 4 creatives</b></div>
+        <div><span class="stamp">Source dates</span><b>4 Mar 2025–24 Nov 2026</b></div>
+        <div><span class="stamp">Channel / location</span><b>Facebook · Liberty, MO</b></div>
+        <div><span class="stamp">Reference status</span><b>Provisional, page-used</b></div>
+      </div>
+
+      <section id="logo">
+        <div class="section-head">
+          <h2>See the difference</h2>
+          <p>The same business name appears in three shapes. The colors feel related, but the lettering does not stay familiar.</p>
+        </div>
+        <div class="four">
+          <figure><img src="assets/logo-mar04.png" alt="Tall upright cream capitals with small separators, repeated spaced name below, cyan rules and a red rule." /><figcaption><strong>4 Mar 2025 · tall lettering</strong><a href="https://www.facebook.com/photo.php?fbid=122105805476784178">Source post</a>. Narrow upright letters; the business name appears twice.</figcaption></figure>
+          <figure><img src="assets/logo-mar06.png" alt="Cream slanted EURO SPEED lettering above WORKS, with racing speed streaks and part of a car." /><figcaption><strong>6 Mar 2025 · racing lettering</strong><a href="https://www.facebook.com/photo.php?fbid=122107095944784178">Source post</a>. Wide letters slant across the car image; the lower word reads WORKS.</figcaption></figure>
+          <figure><img src="assets/logo-may18.png" alt="Condensed punctuated Euro Speed Werks treatment with repeated name and colored rules in a dark rounded panel." /><figcaption><strong>18 May 2026 · tall lettering returns</strong><a href="https://www.facebook.com/photo?fbid=122181347546784178">Source post</a>. The narrow style returns beside fundraiser partner logos.</figcaption></figure>
+          <figure><img src="assets/logo-nov24.png" alt="Wide italic EURO over red SPEED and white WERKS with tachometer arc and Porsche, Audi, VW subline." /><figcaption><strong>24 Nov 2026 · tachometer lettering</strong><a href="https://www.facebook.com/photo.php?fbid=122207354408784178">Source post</a>. SPEED turns red; the name is stacked beneath a tachometer.</figcaption></figure>
+        </div>
+        <p class="caption-note">All four are shown at the same panel size. The evidence ledger below includes source links and original images. Seeing a logo on a page does not tell us whether it is the approved file.</p>
+        <div class="findings">
+          <div class="finding"><span class="kicker">Spelling check</span><h3>One image says WORKS</h3><p>The March 6 racing image reads EURO SPEED WORKS. The other three say WERKS, as does the shop website. The racing treatment may have been playful; the different spelling is still visible.</p></div>
+          <div class="finding"><span class="kicker">Why it matters</span><h3>Recognition takes repetition</h3><p>People learn a business's logo by seeing the same shape again. A race-day style can change; the shop's main mark should still be easy to spot.</p></div>
+          <div class="finding"><span class="kicker">What to decide</span><h3>Pick the logo file to use</h3><p>The <a href="https://www.eurospeedwerks.com/">shop website</a> shows a tall, simpler mark. That is a useful reference, but the owner should choose the approved file and any allowed versions.</p></div>
+        </div>
+      </section>
+
+      <section id="sources">
+        <div class="section-head"><h2>What each post gets right—and misses</h2><p>These are the four original images, unchanged. Their different jobs call for different layouts; the shop name should still feel familiar.</p></div>
+        <div class="sample-grid">
+          <figure><img src="assets/mar04.jpg" alt="Original dark square image with the tall Euro Speed Werks treatment centered." /><figcaption><strong>4 Mar · clear but repeated</strong>The name is easy to read, yet it appears twice in one graphic. Keep one approved mark. <a href="https://www.facebook.com/photo.php?fbid=122105805476784178">Open post</a>.</figcaption></figure>
+          <figure><img src="assets/mar06.jpg" alt="Original square racing illustration with car, flag, speed streaks and stacked Euro Speed Works lettering." /><figcaption><strong>6 Mar · energetic, wrong spelling</strong>The racing art fits the shop, but WORKS changes the shop's WERKS spelling. Keep the energy; check the name before posting. <a href="https://www.facebook.com/photo.php?fbid=122107095944784178">Open post</a>.</figcaption></figure>
+          <figure><img src="assets/may18.jpg" alt="Original vertical fundraiser flyer with co-brand marks, cars, event date and donation QR code." /><figcaption><strong>18 May · strong cause, split details</strong>The date and donation code are visible. The service benefit sits only in the caption. <a href="https://www.facebook.com/photo?fbid=122181347546784178">Open post</a>.</figcaption></figure>
+          <figure><img src="assets/nov24.jpg" alt="Original square Thanksgiving closure notice with illustrated turkey, cars, red CLOSED sign and Euro Speed Werks tachometer mark." /><figcaption><strong>24 Nov · clear headline, too much else</strong>CLOSED stands out. The mug, jokes and badges crowd the message. <a href="https://www.facebook.com/photo.php?fbid=122207354408784178">Open post</a>.</figcaption></figure>
+        </div>
+      </section>
+
+      <section id="checks">
+        <div class="section-head"><h2>Offer and AI-label checks</h2><p>The fundraiser and holiday notice have different purposes. We checked each message on its own.</p></div>
+        <div class="counts">
+          <div class="count"><b>4/4</b><p>selected images show the shop name; it has three different looks.</p></div>
+          <div class="count"><b>—</b><p>No repeated offer appears in these four posts, so there is no price or offer series to compare.</p></div>
+          <div class="count"><b>1/4</b><p>posts showed an “AI content” label on the visible Facebook photo page. We did not check post menus.</p></div>
+        </div>
+        <div class="findings">
+          <div class="finding"><span class="kicker">Fundraiser</span><h3>One key detail is in the caption</h3><p>The flyer shows the date and donation code. The caption explains the service benefit for a top donation. That benefit is lost when someone shares the image alone.</p></div>
+          <div class="finding"><span class="kicker">Holiday hours</span><h3>The main message is crowded</h3><p>CLOSED is easy to see. The mug, jokes and badges pull attention away from it. A short image and a clear post caption would work better together.</p></div>
+          <div class="finding"><span class="kicker">AI label</span><h3>Keep this check separate</h3><p>The November photo page showed “AI content.” That label does not tell us who made the logo or which part used AI. No label was visible on the other three photo pages.</p></div>
+        </div>
+      </section>
+
+      <section id="demo">
+        <div class="section-head"><h2>What a future post could do</h2><p>Keep the playful turkey. Let the image carry a holiday greeting and a clear shop mark. Put exact hours, dates and booking details in the post text.</p></div>
+        <div class="comparison">
+          <figure><img src="assets/nov24.jpg" alt="Unaltered November 24 Thanksgiving closure creative with a turkey, mug, multiple car badges and a large CLOSED sign." /><figcaption><strong>Original · 24 Nov 2026</strong>The <a href="https://www.facebook.com/photo.php?fbid=122207354408784178">source post</a> has a fun seasonal idea and a clear CLOSED sign. Too many extra words and props compete with that message.</figcaption></figure>
+          <figure>
+            <div class="future-art" role="img" aria-label="Future concept: turkey with sunglasses and a Euro Speed Werks hat outside a shop, a soft background sign, transparent foreground logo and Thanksgiving greeting.">
+              <img class="scene" src="assets/thanksgiving-sunglasses-sign-logo-draft.png" alt="" />
+              <img class="site-logo" src="assets/site-logo-rebuilt-provisional.svg" alt="" />
+              <p class="holiday-line"><span class="opening">From our family<br />to yours,</span><span class="wish">have a safe and happy</span><span class="holiday">Thanksgiving.</span></p>
+            </div>
+            <figcaption><strong>Future concept · Wakata draft</strong>A relaxed turkey wears sunglasses and a shop hat. A softly blurred shop sign sits beside the bay. The foreground mark is a clean vector reconstruction based on the <a href="https://www.eurospeedwerks.com/">website-used logo</a>, with black lettering, white lines and a red line. It is a proposal for owner review. The image leaves schedule details for the post text.</figcaption>
+          </figure>
+        </div>
+        <div class="verdict"><span class="kicker">Suggested post text, after the shop confirms the schedule</span><p>“We’re closed [day and date] through [day and date] for Thanksgiving. We’ll reopen [day and date] at [time]. To book a visit, use [approved link].” The image can stay simple because the caption carries the useful details. Confirm every bracketed item before posting.</p></div>
+      </section>
+
+      <section id="ledger">
+        <div class="section-head"><h2>Dated evidence ledger</h2><p>Visual inspection and visible post-surface label checks: 8 December 2026. Links lead to the original posts and retained source images.</p></div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Date / family</th><th>Source</th><th>Visual result</th><th>Offer result</th><th>AI label observed</th></tr></thead>
+          <tbody>
+            <tr><td>4 Mar 2025<br />A</td><td><a href="https://www.facebook.com/photo.php?fbid=122105805476784178">Post</a> · <a href="assets/mar04.jpg">JPEG</a></td><td>Condensed, punctuated, repeated name</td><td>No offer in image</td><td>No on-post label observed</td></tr>
+            <tr><td>6 Mar 2025<br />B</td><td><a href="https://www.facebook.com/photo.php?fbid=122107095944784178">Post</a> · <a href="assets/mar06.jpg">JPEG</a></td><td>Slanted lettering spells WORKS, not WERKS</td><td>No offer in image</td><td>No on-post label observed</td></tr>
+            <tr><td>18 May 2026<br />A-family</td><td><a href="https://www.facebook.com/photo?fbid=122181347546784178">Post</a> · <a href="assets/may18.jpg">JPEG</a></td><td>Condensed treatment in co-brand panel</td><td>Fundraiser; benefit conditions in caption</td><td>No on-post label observed</td></tr>
+            <tr><td>24 Nov 2026<br />C</td><td><a href="https://www.facebook.com/photo.php?fbid=122207354408784178">Post</a> · <a href="assets/nov24.jpg">JPEG</a></td><td>Red SPEED, tachometer and brand subline</td><td>Closure days, no calendar dates in image</td><td>On-post “AI content”</td></tr>
+          </tbody>
+        </table></div>
+        <p class="caption-note">Menus were not inspected. These comparison panels were rebuilt from the four original images linked above.</p>
+      </section>
+
+      <section id="future-fixes">
+        <div class="section-head"><h2>Three fixes for future posts</h2><p>These steps address the problems above without asking the shop to remake old images.</p></div>
+        <ol class="fixes">
+          <li><strong>Choose one approved shop logo.</strong> The owner should provide the main file and say when any alternate is allowed. Place that exact file in future designs; let the car art, photography and seasonal lettering change around it.</li>
+          <li><strong>Write the useful facts before designing.</strong> For an event or closure, confirm the exact dates, location if needed, return time and next step. Keep the image short; put full details in the post text and check that the two agree.</li>
+          <li><strong>Review the final post on a phone.</strong> Check the logo, spelling, dates, props and car details at the size customers will see. Keep the logo and words separate from generated background art so they stay sharp and correct.</li>
+        </ol>
+      </section>
+
+      <div class="foot">
+        <p><strong>About this review.</strong> These are four selected posts, not the full Facebook page. We have not seen approved logo files or a final holiday schedule. The <a href="https://www.eurospeedwerks.com/">shop website</a> shows a useful current logo example, but only the owner can confirm the file to use.</p>
+        <p class="quiet">Public Wakata product study based on four selected posts. This report was not commissioned or approved by Euro Speed Werks. No business contact was made during the study. Design judgment draws on <a href="https://www.nngroup.com/articles/principles-visual-design/">NN/g visual-design principles (reviewed 1 Sep 2026)</a> and <a href="https://www.adobe.com/creativecloud/business/teams/resources/how-to/brand-guide.html">Adobe brand-guide guidance (checked 8 Dec 2026)</a> as review lenses, not customer-approved rules. <a href="https://about.fb.com/news/2024/04/metas-approach-to-labeling-ai-generated-content-and-manipulated-media/">Meta label guidance (updated 2 Dec 2026)</a> informs the separate label ledger.</p>
+      </div>
+    </main>
+  </body>
+</html>
